@@ -1,6 +1,5 @@
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
-import CursorGlow from "@/components/ui/cursor-glow";
 import JsonLd from "@/components/json-ld";
 import { PERSON_SCHEMA, SITE } from "@/lib/constants";
 import HeroSection from "@/components/sections/hero-section";
@@ -34,14 +33,12 @@ export default function Home() {
           ],
         }}
       />
-      <CursorGlow />
       <Header />
       <main>
         <HeroSection />
         <PortfolioSection />
         <OutsourceSection />
         <AwardsSection />
-        <div className="h-48 md:h-72 bg-zinc-950" />
       </main>
       <Footer />
     </>

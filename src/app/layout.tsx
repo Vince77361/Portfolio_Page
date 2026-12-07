@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Unbounded,
+  Tektur,
   Black_Han_Sans,
   IBM_Plex_Sans_KR,
   IBM_Plex_Mono,
+  VT323,
+  Press_Start_2P,
 } from "next/font/google";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
@@ -12,11 +14,11 @@ import "./globals.css";
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NAVER_SITE_VERIFICATION;
 
-// Display: wide Unbounded for Latin, Black Han Sans picks up Hangul glyphs.
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Display: angular Tektur for Latin, Black Han Sans picks up Hangul glyphs.
+const tektur = Tektur({
+  variable: "--font-tektur",
   subsets: ["latin"],
-  weight: ["400", "600", "800", "900"],
+  weight: ["500", "700", "800", "900"],
   display: "swap",
 });
 
@@ -43,8 +45,23 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Terminal + arcade faces (Latin only; Hangul falls back to Plex Sans KR).
+const vt323 = VT323({
+  variable: "--font-vt323",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const pressStart = Press_Start_2P({
+  variable: "--font-press-start",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#07061a",
   colorScheme: "dark",
 };
 
@@ -139,9 +156,10 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${unbounded.variable} ${blackHanSans.variable} ${plexSansKr.variable} ${plexMono.variable} antialiased bg-zinc-950 text-zinc-50`}
+        className={`${tektur.variable} ${blackHanSans.variable} ${plexSansKr.variable} ${plexMono.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
       >
         {children}
+        <div aria-hidden className="crt-overlay" />
       </body>
     </html>
   );

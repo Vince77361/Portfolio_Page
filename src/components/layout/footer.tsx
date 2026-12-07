@@ -1,4 +1,6 @@
-import { FOOTER_ITEM } from "@/lib/constants";
+import { FOOTER_ITEM, HERO } from "@/lib/constants";
+import WindowFrame from "@/components/ui/window-frame";
+import ContinueScreen from "@/components/ui/continue-screen";
 
 const ICONS: Record<string, React.ReactNode> = {
   email: (
@@ -51,79 +53,86 @@ export default function Footer() {
   ][];
 
   return (
-    <footer className="border-t border-zinc-800 bg-zinc-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-16">
-        <div className="flex items-baseline justify-between gap-4 border-b border-zinc-800 pb-3 mb-10">
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-zinc-500">
-            <span className="text-accent-400">05</span> &nbsp;—&nbsp; Contact
-          </span>
-          <span className="hidden sm:inline font-mono text-[11px] tracking-[0.25em] text-zinc-600">
-            End of page
-          </span>
+    <footer
+      id="contact"
+      className="relative scroll-mt-12 border-t border-accent-500/40 bg-ink-950/90 shadow-[0_-1px_28px_rgba(164,61,255,0.22)]"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12 pt-20 pb-10 md:pt-28">
+        <div className="flex items-center gap-4 font-term text-xl leading-none">
+          <span className="neon-violet">[05]</span>
+          <span className="text-ink-400">{"//"}</span>
+          <span className="text-ink-100 tracking-[0.15em]">LINK</span>
+          <span aria-hidden className="neon-rule flex-1" />
+          <span className="text-ink-400">END OF TAPE</span>
         </div>
 
-        <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-10">
-          <div className="col-span-12 md:col-span-5">
-            <p className="font-display text-5xl md:text-7xl text-zinc-50 uppercase leading-none">
-              이유비
+        <div className="mt-10 grid grid-cols-12 gap-6 md:gap-8">
+          <div className="col-span-12 lg:col-span-7">
+            <p className="font-display text-6xl md:text-8xl neon-title">
+              {HERO.name}
             </p>
-            <p className="mt-4 font-mono text-[11px] tracking-[0.25em] uppercase text-zinc-500">
-              Web / Mobile Developer
-            </p>
-          </div>
+            <p className="mt-4 font-term text-2xl text-volt-300">{HERO.role}</p>
 
-          <div className="col-span-12 md:col-span-7">
-            <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-zinc-500 mb-5">
-              ↳ Reach out
-            </p>
-            <ul className="divide-y divide-zinc-900 border-y border-zinc-900">
-              {contacts.map(([key, { name, href }]) => {
-                const content = (
-                  <div className="grid grid-cols-12 gap-x-4 items-center py-4">
-                    <span className="col-span-12 sm:col-span-3 md:col-span-2 font-mono text-[10px] tracking-[0.25em] uppercase text-zinc-500">
-                      {key}
+            <WindowFrame
+              title="contact.sh"
+              className="mt-10"
+              bodyClassName="px-4 py-4 md:px-6 md:py-5"
+            >
+              <p className="font-term text-xl text-ink-300">
+                <span className="neon-cyan">guest@lyb-os</span>
+                <span className="text-ink-500">:~$</span> contact --list
+              </p>
+              <ul className="mt-3 divide-y divide-ink-800">
+                {contacts.map(([key, { name, href }]) => {
+                  const row = (
+                    <span className="grid grid-cols-[5.5rem_1fr_auto] sm:grid-cols-[7rem_1fr_auto] items-center gap-3 py-3">
+                      <span className="font-term text-lg uppercase tracking-[0.12em] text-accent-300">
+                        {key}
+                      </span>
+                      <span className="flex min-w-0 items-center gap-3 text-sm sm:text-base text-ink-100 break-all">
+                        <span aria-hidden className="text-volt-300">
+                          {ICONS[key]}
+                        </span>
+                        {name}
+                      </span>
+                      <span aria-hidden className="font-term text-xl text-ink-500 group-hover:text-cyan-glow">
+                        {href ? "↗" : "·"}
+                      </span>
                     </span>
-                    <span className="col-span-11 sm:col-span-8 md:col-span-9 mt-2 sm:mt-0 flex min-w-0 items-center gap-3 text-sm text-zinc-200 break-all">
-                      <span className="text-zinc-400">{ICONS[key]}</span>
-                      {name}
-                    </span>
-                    <span className="col-span-1 mt-2 sm:mt-0 text-right text-zinc-600 group-hover:text-zinc-200 transition-colors">
-                      {href ? "↗" : "—"}
-                    </span>
-                  </div>
-                );
-
-                if (!href) {
+                  );
                   return (
-                    <li
-                      key={key}
-                      className="text-zinc-500 group cursor-default"
-                    >
-                      {content}
+                    <li key={key}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block -mx-2 px-2 hover:bg-accent-500/10 transition-colors"
+                        >
+                          {row}
+                        </a>
+                      ) : (
+                        row
+                      )}
                     </li>
                   );
-                }
+                })}
+              </ul>
+            </WindowFrame>
+          </div>
 
-                return (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-zinc-300 hover:text-accent-300 hover:bg-zinc-900/60 transition-colors group"
-                    >
-                      {content}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="col-span-12 lg:col-span-5">
+            <WindowFrame title="arcade.exe" className="h-full" bodyClassName="h-full">
+              <ContinueScreen />
+            </WindowFrame>
           </div>
         </div>
 
-        <div className="mt-14 pt-5 border-t border-zinc-900 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between font-mono text-[11px] tracking-[0.2em] uppercase text-zinc-600">
-          <p>© {new Date().getFullYear()} Lee Yubi</p>
-          <p>All rights reserved</p>
+        <div className="mt-16 flex flex-col gap-2 border-t border-ink-800 pt-5 font-term text-lg text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} LEE YUBI — ALL RIGHTS RESERVED</p>
+          <p>
+            SYSTEM STATUS: <span className="neon-cyan">ALL NOMINAL</span>
+          </p>
         </div>
       </div>
     </footer>
