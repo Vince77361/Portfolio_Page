@@ -274,15 +274,6 @@ body {
   to { transform: translateX(-50%); }
 }
 
-/* Animated dashes on lit schematic links */
-@keyframes dash-flow {
-  to { stroke-dashoffset: -20; }
-}
-.link-flow {
-  stroke-dasharray: 4 6;
-  animation: dash-flow 0.9s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -294,8 +285,7 @@ body {
   .cursor-blink::after,
   .blink,
   .static-noise,
-  .ticker,
-  .link-flow {
+  .ticker {
     animation: none !important;
   }
 }

@@ -1,9 +1,16 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { HERO, HISTORIES, TECH_STACK } from "@/lib/constants";
 import NeonCity from "@/components/ui/neon-city";
+
+// three.js is heavy, so the 3D city loads on the client after first paint.
+const NeonCity3D = dynamic(() => import("@/components/ui/neon-city-3d"), {
+  ssr: false,
+});
 import WindowFrame from "@/components/ui/window-frame";
 import SectionHeading from "@/components/ui/section-heading";
 
@@ -88,11 +95,23 @@ function TechTicker() {
 
 export default function HeroSection() {
   const techEntries = Object.entries(TECH_STACK) as [string, string[]][];
+  // Falls back to the 2D canvas city when WebGL is unavailable.
+  const [webgl, setWebgl] = useState(true);
+  const onUnsupported = useCallback(() => setWebgl(false), []);
 
   return (
     <>
       <section id="hero" className="relative min-h-svh overflow-hidden">
-        <NeonCity className="absolute inset-0 h-full w-full" />
+        {webgl ? (
+          <NeonCity3D className="absolute inset-0 h-full w-full" onUnsupported={onUnsupported} />
+        ) : (
+          <NeonCity className="absolute inset-0 h-full w-full" />
+        )}
+        {/* keeps the boot text readable over the brightest part of the scene */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,6,26,0.75)_0%,rgba(7,6,26,0.35)_45%,rgba(7,6,26,0)_70%)]"
+        />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-12 pt-20 md:pt-24 pb-[38svh]">
           <div className="space-y-0.5">

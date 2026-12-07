@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PERSON_SCHEMA, PORTFOLIO, SITE } from "@/lib/constants";
 import JsonLd from "@/components/json-ld";
-import SystemMap from "@/components/ui/system-map";
 import WindowFrame from "@/components/ui/window-frame";
 import Header from "@/components/layout/header";
 
@@ -89,22 +88,17 @@ export default async function PortfolioDetailPage({ params }: Props) {
 
           <div className="mt-12 grid grid-cols-12 gap-6">
             <WindowFrame
-              title="schematic.map"
-              className="col-span-12 lg:col-span-8"
-              bodyClassName="p-3 md:p-4"
+              title="readme.txt"
+              className="col-span-12 lg:col-span-8 self-start"
+              bodyClassName="p-5 md:p-7"
             >
-              <p className="mb-2 font-term text-lg text-ink-400">
-                노드를 눌러 각 부분의 역할을 확인하세요
+              <p className="font-term text-xl text-ink-400">$ cat readme.txt</p>
+              <p className="mt-4 text-base md:text-lg leading-loose text-ink-100">
+                {item.description}
               </p>
-              <SystemMap nodes={item.nodes} links={item.links} />
             </WindowFrame>
 
             <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
-              <WindowFrame title="readme.txt">
-                <p className="font-term text-xl text-ink-400">$ cat readme.txt</p>
-                <p className="mt-3 text-base leading-loose text-ink-100">{item.description}</p>
-              </WindowFrame>
-
               <WindowFrame title="specs.cfg">
                 <dl className="space-y-3">
                   <div className="flex items-baseline justify-between gap-4">

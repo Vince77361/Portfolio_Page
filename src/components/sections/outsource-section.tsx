@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { OUTSOURCE, type OutsourceProject } from "@/lib/constants";
-import SystemMap from "@/components/ui/system-map";
 import WindowFrame from "@/components/ui/window-frame";
 import SectionHeading from "@/components/ui/section-heading";
 
@@ -44,10 +43,12 @@ function JobPanel({ project }: { project: OutsourceProject }) {
           ))}
         </dl>
 
-        <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8">
-          <div className="col-span-12 xl:col-span-5">
-            <p className="text-ink-200 leading-relaxed">{project.description}</p>
-            <ul className="mt-5 space-y-2">
+        <div className="mt-8 grid grid-cols-12 gap-x-8 gap-y-8">
+          <p className="col-span-12 lg:col-span-7 text-ink-200 leading-relaxed">
+            {project.description}
+          </p>
+          <div className="col-span-12 lg:col-span-5">
+            <ul className="space-y-2">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-2 text-sm text-ink-100">
                   <span aria-hidden className="font-term text-lg leading-5 text-cyan-glow">
@@ -67,12 +68,6 @@ function JobPanel({ project }: { project: OutsourceProject }) {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="col-span-12 xl:col-span-7">
-            <p className="mb-2 font-term text-lg text-ink-400">
-              SCHEMATIC — 노드를 눌러 각 부분의 역할을 확인하세요
-            </p>
-            <SystemMap nodes={project.nodes} links={project.links} />
           </div>
         </div>
       </WindowFrame>
