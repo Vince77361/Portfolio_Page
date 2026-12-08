@@ -74,11 +74,6 @@ body {
   font-family: var(--font-galmuri), system-ui, sans-serif;
   word-break: keep-all;
   background-color: var(--background);
-  /* faint terminal grid */
-  background-image:
-    linear-gradient(rgba(120, 100, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 100, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
 }
 
 html {

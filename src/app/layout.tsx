@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Pixelify_Sans, VT323, Press_Start_2P } from "next/font/google";
+import { VT323, Press_Start_2P } from "next/font/google";
 import localFont from "next/font/local";
 import { SITE } from "@/lib/constants";
+import PixelBackdrop from "@/components/ui/pixel-backdrop";
 import "./globals.css";
 
 // Search console ownership tokens, set per deployment (never hard-coded).
@@ -9,10 +10,14 @@ const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NAVER_SITE_VERIFICATION;
 
 // Display: Pixelify Sans for Latin, Galmuri (pixel Hangul) picks up Korean.
-const pixelify = Pixelify_Sans({
+// Self-hosted (SIL OFL 1.1, see fonts/PixelifySans-LICENSE.txt): Google now serves
+// this family from a URL next/font/google cannot resolve under Turbopack.
+const pixelify = localFont({
+  src: [
+    { path: "./fonts/PixelifySans-Medium.woff2", weight: "500" },
+    { path: "./fonts/PixelifySans-Bold.woff2", weight: "700" },
+  ],
   variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -152,6 +157,7 @@ export default function RootLayout({
       <body
         className={`${pixelify.variable} ${galmuri.variable} ${galmuriSmall.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
       >
+        <PixelBackdrop />
         {children}
         <div aria-hidden className="crt-overlay" />
       </body>
