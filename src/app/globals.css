@@ -53,11 +53,11 @@
 
   --color-cyan-glow: #5ee7ff;
 
-  --font-sans: var(--font-plex-kr), system-ui, sans-serif;
-  --font-display: var(--font-tektur), var(--font-black-han), sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-term: var(--font-vt323), var(--font-plex-mono), monospace;
-  --font-pixel: var(--font-press-start), var(--font-plex-mono), monospace;
+  --font-sans: var(--font-galmuri), system-ui, sans-serif;
+  --font-display: var(--font-pixelify), var(--font-galmuri), sans-serif;
+  --font-mono: var(--font-vt323), var(--font-galmuri-small), monospace;
+  --font-term: var(--font-vt323), var(--font-galmuri-small), monospace;
+  --font-pixel: var(--font-press-start), var(--font-galmuri-small), monospace;
 }
 
 html {
@@ -71,7 +71,7 @@ body {
   overflow-x: clip;
   width: 100%;
   color: var(--foreground);
-  font-family: var(--font-plex-kr), system-ui, sans-serif;
+  font-family: var(--font-galmuri), system-ui, sans-serif;
   word-break: keep-all;
   background-color: var(--background);
   /* faint terminal grid */
@@ -79,6 +79,20 @@ body {
     linear-gradient(rgba(120, 100, 255, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(120, 100, 255, 0.045) 1px, transparent 1px);
   background-size: 44px 44px;
+}
+
+html {
+  scrollbar-color: #4f4a8a #07061a;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -91,12 +105,12 @@ body {
   outline-offset: 3px;
 }
 
-/* Display: Tektur for Latin, Black Han Sans picks up Hangul */
+/* Display: Pixelify Sans for Latin, Galmuri picks up Hangul */
 .font-display {
   font-synthesis: none;
-  font-family: var(--font-tektur), var(--font-black-han), sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-family: var(--font-pixelify), var(--font-galmuri), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 0.95;
 }
 

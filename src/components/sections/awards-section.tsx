@@ -18,31 +18,27 @@ export default function AwardsSection() {
     >
       <SectionHeading
         index="04"
-        code="SCORES"
-        count={`${String(AWARDS.length).padStart(2, "0")} ENTRIES`}
+        count={`${AWARDS.length} AWARDS`}
         title="Awards"
       >
         대회와 해커톤에서 남긴 기록입니다.
       </SectionHeading>
 
-      <WindowFrame title="hiscore.dat" className="mt-12" bodyClassName="px-4 py-10 sm:px-8 md:px-12 md:py-14">
+      <WindowFrame title="Hall of Fame" className="mt-12" bodyClassName="px-4 py-10 sm:px-8 md:px-12 md:py-14">
         <div className="text-center">
           <p className="font-pixel text-xl sm:text-3xl md:text-4xl leading-tight neon-violet">
             HIGH SCORES
-          </p>
-          <p className="mt-4 font-pixel text-[10px] sm:text-xs tracking-[0.2em] text-volt-300">
-            — HALL OF FAME —
           </p>
         </div>
 
         <div
           aria-hidden
-          className="mt-10 hidden md:grid grid-cols-[4rem_10rem_1fr_6rem] gap-x-6 border-b border-accent-500/40 pb-3 font-pixel text-[10px] tracking-[0.15em] text-ink-400"
+          className="mt-10 hidden md:grid grid-cols-[4rem_10rem_1fr_6rem] gap-x-6 border-b border-accent-500/40 pb-3 text-sm font-semibold text-ink-300"
         >
-          <span>NO.</span>
-          <span>RESULT</span>
-          <span>TITLE</span>
-          <span className="text-right">DATE</span>
+          <span>No.</span>
+          <span>수상</span>
+          <span>대회</span>
+          <span className="text-right">날짜</span>
         </div>
 
         <ol className="mt-4 md:mt-0">
@@ -68,7 +64,7 @@ export default function AwardsSection() {
                 </span>
               </span>
               <div>
-                <h3 className="font-display text-xl md:text-2xl leading-snug text-ink-50 group-hover:neon-title">
+                <h3 className="font-[family-name:var(--font-galmuri)] text-xl font-bold leading-snug text-ink-50 md:text-2xl group-hover:neon-title">
                   {award.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-300">{award.description}</p>
@@ -78,9 +74,6 @@ export default function AwardsSection() {
           ))}
         </ol>
 
-        <p className="mt-10 text-center font-pixel text-[10px] tracking-[0.2em] text-ink-400">
-          1UP <span className="text-ink-50">LEE YUBI</span> — <span className="blink">KEEP PLAYING</span>
-        </p>
       </WindowFrame>
     </section>
   );

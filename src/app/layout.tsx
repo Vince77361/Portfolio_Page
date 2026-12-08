@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Tektur,
-  Black_Han_Sans,
-  IBM_Plex_Sans_KR,
-  IBM_Plex_Mono,
-  VT323,
-  Press_Start_2P,
-} from "next/font/google";
+import { Pixelify_Sans, VT323, Press_Start_2P } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -14,38 +8,38 @@ import "./globals.css";
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NAVER_SITE_VERIFICATION;
 
-// Display: angular Tektur for Latin, Black Han Sans picks up Hangul glyphs.
-const tektur = Tektur({
-  variable: "--font-tektur",
+// Display: Pixelify Sans for Latin, Galmuri (pixel Hangul) picks up Korean.
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixelify",
   subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
-const blackHanSans = Black_Han_Sans({
-  variable: "--font-black-han",
-  subsets: ["latin"],
-  weight: "400",
+// Galmuri11 by Lee Minseo (quiple), SIL OFL 1.1 — see fonts/Galmuri-LICENSE.txt.
+// Pixel Hangul, so Korean text gets the same retro look as the Latin faces.
+const galmuri = localFont({
+  src: [
+    { path: "./fonts/Galmuri11.woff2", weight: "400" },
+    { path: "./fonts/Galmuri11-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-galmuri",
+  display: "swap",
+});
+
+// Same Galmuri, scaled down to sit level with VT323 / Press Start in labels.
+const galmuriSmall = localFont({
+  src: [
+    { path: "./fonts/Galmuri11.woff2", weight: "400" },
+    { path: "./fonts/Galmuri11-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-galmuri-small",
   display: "swap",
   preload: false,
+  declarations: [{ prop: "size-adjust", value: "78%" }],
 });
 
-const plexSansKr = IBM_Plex_Sans_KR({
-  variable: "--font-plex-kr",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  preload: false,
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-// Terminal + arcade faces (Latin only; Hangul falls back to Plex Sans KR).
+// Terminal + arcade faces (Latin only; Hangul falls back to Galmuri).
 const vt323 = VT323({
   variable: "--font-vt323",
   subsets: ["latin"],
@@ -156,7 +150,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${tektur.variable} ${blackHanSans.variable} ${plexSansKr.variable} ${plexMono.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
+        className={`${pixelify.variable} ${galmuri.variable} ${galmuriSmall.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
       >
         {children}
         <div aria-hidden className="crt-overlay" />

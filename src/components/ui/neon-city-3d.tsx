@@ -438,6 +438,10 @@ function createScene(canvas: HTMLCanvasElement, mobile: boolean): SceneHandle {
       camera.aspect = w / h;
       // Narrow screens: pull back a little so the core stays in frame
       camera.fov = w < 640 ? 74 : 62;
+      // Wide screens: shift the vanishing point right so the core and road
+      // converge beside the left-aligned name instead of behind it.
+      if (w >= 1024 && w / h > 1.15) camera.setViewOffset(w, h, -w * 0.15, 0, w, h);
+      else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     },
     setPointer(x, y) {
@@ -466,10 +470,20 @@ export default function NeonCity3D({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Build the scene and draw the first frame together: if either throws,
+    // fall back to the 2D city instead of leaving an invisible canvas.
     let handle: SceneHandle;
     try {
       handle = createScene(canvas, window.matchMedia("(max-width: 767px)").matches);
     } catch {
+      onUnsupported?.();
+      return;
+    }
+    try {
+      handle.resize(canvas.clientWidth, canvas.clientHeight);
+      handle.render(0, 0);
+    } catch {
+      handle.dispose();
       onUnsupported?.();
       return;
     }
@@ -481,8 +495,6 @@ export default function NeonCity3D({
     const start = last;
 
     const resize = () => handle.resize(canvas.clientWidth, canvas.clientHeight);
-    resize();
-    handle.render(0, 0);
     canvas.style.opacity = "1"; // fade in once the first frame exists
 
     const loop = (now: number) => {

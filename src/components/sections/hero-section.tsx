@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { HERO, HISTORIES, TECH_STACK } from "@/lib/constants";
@@ -15,10 +16,9 @@ import WindowFrame from "@/components/ui/window-frame";
 import SectionHeading from "@/components/ui/section-heading";
 
 const BOOT_LINES = [
-  { text: "LYB BIOS v2.6 — (C) 2026 LEE YUBI", tone: "text-ink-300" },
-  { text: "MEMORY TEST ............ 640K OK", tone: "text-ink-300" },
-  { text: "MOUNT /web /mobile /server ... OK", tone: "text-ink-300" },
-  { text: "LOADING PROFILE: LEE_YUBI.SYS", tone: "neon-cyan" },
+  { text: "LEE YUBI — PORTFOLIO 2026", tone: "text-ink-200" },
+  { text: "WEB · MOBILE · SERVER · DESKTOP", tone: "text-ink-200" },
+  { text: "LOADING PROFILE ... OK", tone: "neon-cyan" },
 ];
 
 const LINE_TIME = 0.42;
@@ -94,7 +94,6 @@ function TechTicker() {
 }
 
 export default function HeroSection() {
-  const techEntries = Object.entries(TECH_STACK) as [string, string[]][];
   // Falls back to the 2D canvas city when WebGL is unavailable.
   const [webgl, setWebgl] = useState(true);
   const onUnsupported = useCallback(() => setWebgl(false), []);
@@ -124,7 +123,7 @@ export default function HeroSection() {
             <p className="font-pixel text-[10px] sm:text-xs tracking-[0.2em] text-volt-300">
               PLAYER 1 <span className="blink text-cyan-glow">READY</span>
             </p>
-            <h1 className="mt-4 font-display text-[clamp(4.5rem,20vw,12rem)] leading-[0.9] neon-title">
+            <h1 className="mt-10 font-display text-[clamp(4.5rem,20vw,12rem)] leading-[1.1] neon-title">
               <span className="glitch" data-text={HERO.name}>
                 {HERO.name}
               </span>
@@ -152,7 +151,7 @@ export default function HeroSection() {
               href="/#contact"
               className="border border-accent-400/70 px-4 py-2 font-term text-xl uppercase tracking-[0.1em] text-accent-300 hover:bg-accent-500 hover:text-ink-950 transition-colors"
             >
-              ✉ Contact
+              Contact
             </Link>
           </Appear>
         </div>
@@ -164,63 +163,44 @@ export default function HeroSection() {
         aria-labelledby="profile-title"
         className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12 py-24 md:py-32"
       >
-        <SectionHeading id="profile-title" index="01" code="SYSTEM" title="Profile" />
+        <SectionHeading id="profile-title" index="01" title="Profile" />
 
         <div className="mt-12 grid grid-cols-12 gap-5 md:gap-6">
-          <WindowFrame title="about.txt" className="col-span-12 lg:col-span-7">
-            <p className="font-term text-xl text-ink-400">$ cat about.txt</p>
-            <p className="mt-3 text-base md:text-lg leading-relaxed text-ink-100">
-              {HERO.greeting}
-            </p>
-          </WindowFrame>
+          <div className="col-span-12 flex flex-col gap-5 md:gap-6 lg:col-span-5">
+            <WindowFrame title="About">
+              <p className="text-base md:text-lg leading-relaxed text-ink-100">
+                {HERO.greeting}
+              </p>
+            </WindowFrame>
 
-          <WindowFrame
-            title="history.log"
-            meta={<span>{String(HISTORIES.length).padStart(2, "0")} ENTRY</span>}
-            className="col-span-12 lg:col-span-5"
-          >
-            <ul className="space-y-5">
-              {HISTORIES.map((h, i) => (
-                <li key={h.name} className="grid grid-cols-[2.5rem_1fr] gap-x-3">
-                  <span className="font-term text-xl text-accent-400">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
+            <WindowFrame title="Education">
+              <ul className="space-y-5">
+                {HISTORIES.map((h) => (
+                  <li key={h.name}>
                     <p className="font-display text-2xl md:text-3xl text-ink-50">{h.name}</p>
                     <p className="mt-1 font-term text-lg uppercase tracking-[0.08em] text-volt-300">
                       {h.sub}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-ink-300">{h.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </WindowFrame>
+                  </li>
+                ))}
+              </ul>
+            </WindowFrame>
+          </div>
 
           <WindowFrame
-            title="modules.cfg"
-            meta={<span>{String(techEntries.length).padStart(2, "0")} GROUPS</span>}
-            className="col-span-12"
+            title="Tech Stack"
+            className="col-span-12 self-start lg:col-span-7"
+            bodyClassName="p-0"
           >
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
-              {techEntries.map(([category, items]) => (
-                <div key={category}>
-                  <dt className="font-term text-lg uppercase tracking-[0.12em] text-accent-300">
-                    [{category}]
-                  </dt>
-                  <dd className="mt-2 flex flex-wrap gap-1.5">
-                    {items.map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-volt-500/40 bg-volt-500/10 px-2 py-0.5 font-term text-lg leading-tight text-volt-100"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <Image
+              src="/readme/inventory.svg"
+              width={800}
+              height={662}
+              unoptimized
+              alt="Tech stack inventory. LANG: TypeScript, JavaScript, Go, Python, Dart, Swift. FRONT: React, Next.js, Tailwind CSS, Flutter, Tauri. BACK: Node.js, NestJS, Express, FastAPI, Fiber, Prisma, PostgreSQL, SQLite, Supabase. TOOLS: Git, GitHub, Vercel, Figma."
+              className="block h-auto w-full"
+            />
           </WindowFrame>
         </div>
       </section>

@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const NAV_ITEMS = [
-  { key: "F1", label: "Boot", id: "hero" },
-  { key: "F2", label: "Works", id: "portfolio" },
-  { key: "F3", label: "Jobs", id: "outsource" },
-  { key: "F4", label: "Scores", id: "awards" },
-  { key: "F5", label: "Link", id: "contact" },
+  { label: "Home", id: "hero" },
+  { label: "Projects", id: "portfolio" },
+  { label: "Outsource", id: "outsource" },
+  { label: "Awards", id: "awards" },
+  { label: "Contact", id: "contact" },
 ];
 
 const clockFormat = new Intl.DateTimeFormat("en-GB", {
@@ -64,12 +64,8 @@ export default function Header() {
             ◢
           </span>
           <span className="text-ink-50 tracking-[0.12em] group-hover:text-cyan-glow transition-colors">
-            LYB
-            <span className="hidden sm:inline">
-              <span className="text-accent-400">{"//"}</span>OS
-            </span>
+            <span className="hidden sm:inline">LEE YUBI</span>
           </span>
-          <span className="hidden lg:inline text-ink-500">v2.6</span>
         </Link>
 
         <nav aria-label="섹션 이동" className="flex min-w-0 items-center">
@@ -80,31 +76,21 @@ export default function Header() {
                 key={item.id}
                 href={`/#${item.id}`}
                 aria-current={active ? "location" : undefined}
-                className={`px-1.5 py-1 sm:px-2.5 uppercase tracking-[0.08em] transition-colors ${
+                className={`px-1 py-1 sm:px-2.5 text-base sm:text-lg uppercase tracking-normal sm:tracking-[0.08em] transition-colors ${
                   active
                     ? "bg-accent-500/25 text-ink-50 shadow-[inset_0_0_0_1px_rgba(184,102,255,0.6)]"
                     : "text-ink-400 hover:text-cyan-glow"
                 }`}
               >
-                <span className="hidden md:inline text-accent-400 mr-1">
-                  {item.key}
-                </span>
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 sm:flex">
+        <div className="hidden shrink-0 items-center sm:flex">
           <span className="text-ink-400">
-            KST <span className="neon-blue tabular-nums">{time ?? "--:--:--"}</span>
-          </span>
-          <span className="flex items-center gap-1.5 text-ink-300">
-            <span
-              aria-hidden
-              className="blink h-2 w-2 bg-cyan-glow shadow-[0_0_8px_rgba(94,231,255,0.9)]"
-            />
-            ONLINE
+            SEOUL <span className="neon-blue tabular-nums">{time ?? "--:--:--"}</span>
           </span>
         </div>
       </div>

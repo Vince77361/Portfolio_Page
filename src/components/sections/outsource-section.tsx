@@ -17,42 +17,46 @@ function JobPanel({ project }: { project: OutsourceProject }) {
       transition={{ duration: 0.35, times: [0, 0.4, 0.6, 1] }}
     >
       <WindowFrame
-        title={`${project.id}.job`}
-        meta={
-          <span className={isActiveJob(project) ? "neon-cyan" : "text-ink-400"}>
-            {isActiveJob(project) ? "● RUNNING" : "■ DONE"}
-          </span>
-        }
+        title="프로젝트 상세"
         bodyClassName="p-5 md:p-7"
       >
-        <h3 className="font-display text-4xl md:text-6xl uppercase neon-title">
+        <p
+          className={`inline-block border px-2 py-0.5 font-term text-lg leading-tight ${
+            isActiveJob(project)
+              ? "border-cyan-glow/60 bg-cyan-glow/10 text-cyan-glow"
+              : "border-ink-600 text-ink-300"
+          }`}
+        >
+          {isActiveJob(project) ? "● 진행 중" : "완료"}
+        </p>
+        <h3 className="mt-4 font-display text-4xl md:text-6xl uppercase neon-title">
           {project.title}
         </h3>
         <p className="mt-3 text-lg md:text-xl font-semibold text-volt-200">{project.subTitle}</p>
 
         <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
           {[
-            ["CLIENT", project.client],
-            ["PERIOD", project.period],
-            ["ROLE", project.myRole],
+            ["의뢰처", project.client],
+            ["기간", project.period],
+            ["역할", project.myRole],
           ].map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="font-term text-lg uppercase tracking-[0.1em] text-accent-300">{k}</dt>
+              <dt className="text-sm font-semibold text-accent-300 self-center">{k}</dt>
               <dd className="text-sm md:text-base text-ink-100 self-center">{v}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-8 grid grid-cols-12 gap-x-8 gap-y-8">
-          <p className="col-span-12 lg:col-span-7 text-ink-200 leading-relaxed">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <p className="text-ink-200 leading-relaxed lg:col-span-7">
             {project.description}
           </p>
-          <div className="col-span-12 lg:col-span-5">
+          <div className="lg:col-span-5">
             <ul className="space-y-2">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-2 text-sm text-ink-100">
-                  <span aria-hidden className="font-term text-lg leading-5 text-cyan-glow">
-                    [+]
+                  <span aria-hidden className="leading-5 text-cyan-glow">
+                    ▸
                   </span>
                   {h}
                 </li>
@@ -62,7 +66,7 @@ function JobPanel({ project }: { project: OutsourceProject }) {
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="border border-volt-500/40 bg-volt-500/10 px-2 font-term text-base leading-snug text-volt-100"
+                  className="border border-volt-500/40 bg-volt-500/10 px-2 font-term text-lg leading-snug text-volt-100"
                 >
                   {tech}
                 </li>
@@ -96,8 +100,7 @@ export default function OutsourceSection() {
     >
       <SectionHeading
         index="03"
-        code="CLIENT JOBS"
-        count={`${String(OUTSOURCE.length).padStart(2, "0")} JOBS`}
+        count={`${OUTSOURCE.length} PROJECTS`}
         title="Outsource"
       >
         외부 의뢰를 받아 기획부터 개발, 배포 준비까지 맡은 프로젝트들입니다.
@@ -105,9 +108,8 @@ export default function OutsourceSection() {
       </SectionHeading>
 
       <div className="mt-12 grid grid-cols-12 gap-6">
-        {/* Job directory — entries double as tabs */}
+        {/* Project list — entries double as tabs */}
         <div className="col-span-12 lg:col-span-3">
-          <p className="mb-3 font-term text-lg text-ink-400">C:\JOBS&gt; dir</p>
           <div
             role="tablist"
             aria-label="외주 프로젝트"
@@ -132,13 +134,13 @@ export default function OutsourceSection() {
                       : "border-ink-700 bg-ink-900/70 hover:border-accent-400/60"
                   }`}
                 >
-                  <span className="flex items-center gap-2 font-term text-xl uppercase leading-tight text-ink-50">
+                  <span className="flex items-center gap-2 font-display text-lg leading-tight text-ink-50">
                     <span aria-hidden className={selected ? "text-cyan-glow" : "text-ink-600"}>
                       {selected ? "▶" : "▷"}
                     </span>
-                    {p.id}.job
+                    {p.title}
                   </span>
-                  <span className="mt-0.5 block font-term text-base leading-tight text-ink-400">
+                  <span className="mt-1 block font-term text-lg leading-tight text-ink-400">
                     {p.period}
                   </span>
                 </button>

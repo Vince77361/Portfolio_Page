@@ -1,6 +1,5 @@
 import { FOOTER_ITEM, HERO } from "@/lib/constants";
 import WindowFrame from "@/components/ui/window-frame";
-import ContinueScreen from "@/components/ui/continue-screen";
 
 const ICONS: Record<string, React.ReactNode> = {
   email: (
@@ -59,37 +58,32 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12 pt-20 pb-10 md:pt-28">
         <div className="flex items-center gap-4 font-term text-xl leading-none">
-          <span className="neon-violet">[05]</span>
-          <span className="text-ink-400">{"//"}</span>
-          <span className="text-ink-100 tracking-[0.15em]">LINK</span>
+          <span className="neon-violet">05</span>
           <span aria-hidden className="neon-rule flex-1" />
-          <span className="text-ink-400">END OF TAPE</span>
+          <span className="text-ink-300">CONTACT</span>
         </div>
 
-        <div className="mt-10 grid grid-cols-12 gap-6 md:gap-8">
-          <div className="col-span-12 lg:col-span-7">
+        <div className="mt-10 grid grid-cols-12 gap-x-8 gap-y-10 lg:items-end">
+          <div className="col-span-12 lg:col-span-5">
             <p className="font-display text-6xl md:text-8xl neon-title">
               {HERO.name}
             </p>
             <p className="mt-4 font-term text-2xl text-volt-300">{HERO.role}</p>
+          </div>
 
+          <div className="col-span-12 lg:col-span-7">
             <WindowFrame
-              title="contact.sh"
-              className="mt-10"
+              title="Contact"
               bodyClassName="px-4 py-4 md:px-6 md:py-5"
             >
-              <p className="font-term text-xl text-ink-300">
-                <span className="neon-cyan">guest@lyb-os</span>
-                <span className="text-ink-500">:~$</span> contact --list
-              </p>
-              <ul className="mt-3 divide-y divide-ink-800">
+              <ul className="divide-y divide-ink-800">
                 {contacts.map(([key, { name, href }]) => {
                   const row = (
-                    <span className="grid grid-cols-[5.5rem_1fr_auto] sm:grid-cols-[7rem_1fr_auto] items-center gap-3 py-3">
-                      <span className="font-term text-lg uppercase tracking-[0.12em] text-accent-300">
+                    <span className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[7rem_1fr_auto]">
+                      <span className="col-span-2 font-term text-lg uppercase tracking-[0.12em] text-accent-300 sm:col-span-1">
                         {key}
                       </span>
-                      <span className="flex min-w-0 items-center gap-3 text-sm sm:text-base text-ink-100 break-all">
+                      <span className="flex min-w-0 items-center gap-3 text-sm sm:text-base text-ink-100 [overflow-wrap:anywhere]">
                         <span aria-hidden className="text-volt-300">
                           {ICONS[key]}
                         </span>
@@ -120,19 +114,10 @@ export default function Footer() {
               </ul>
             </WindowFrame>
           </div>
-
-          <div className="col-span-12 lg:col-span-5">
-            <WindowFrame title="arcade.exe" className="h-full" bodyClassName="h-full">
-              <ContinueScreen />
-            </WindowFrame>
-          </div>
         </div>
 
         <div className="mt-16 flex flex-col gap-2 border-t border-ink-800 pt-5 font-term text-lg text-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} LEE YUBI — ALL RIGHTS RESERVED</p>
-          <p>
-            SYSTEM STATUS: <span className="neon-cyan">ALL NOMINAL</span>
-          </p>
         </div>
       </div>
     </footer>

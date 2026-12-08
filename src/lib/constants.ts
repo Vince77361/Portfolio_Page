@@ -77,7 +77,7 @@ export const TECH_STACK = {
 export const HISTORIES = [
   {
     name: "한양대학교",
-    sub: "Department ov Chemical Engineering",
+    sub: "Department of Chemical Engineering",
     description: "The Engine of Korea, 화학공학과 26학번 신입학",
   },
   // 숨김 처리 — 다시 보여주려면 주석 해제

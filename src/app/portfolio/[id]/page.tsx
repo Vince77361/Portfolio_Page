@@ -68,15 +68,13 @@ export default async function PortfolioDetailPage({ params }: Props) {
             href="/#portfolio"
             className="inline-flex items-center gap-2 font-term text-xl uppercase tracking-[0.1em] text-ink-300 hover:text-cyan-glow transition-colors"
           >
-            <span aria-hidden>◄</span> Eject — Back to Index
+            <span aria-hidden>◄</span> 프로젝트 목록
           </Link>
 
           <div className="mt-10 flex items-center gap-4 font-term text-xl leading-none">
-            <span className="neon-violet">[ROM-{String(index + 1).padStart(2, "0")}]</span>
-            <span className="text-ink-400">{"//"}</span>
-            <span className="text-ink-100 tracking-[0.15em]">{item.slug.toUpperCase()}.EXE</span>
+            <span className="neon-violet">{String(index + 1).padStart(2, "0")}</span>
             <span aria-hidden className="neon-rule flex-1" />
-            <span className="text-ink-400">{item.date}</span>
+            <span className="text-ink-300">{item.date}</span>
           </div>
 
           <h1 className="mt-8 font-display text-[clamp(3rem,13vw,9rem)] uppercase neon-title">
@@ -88,25 +86,24 @@ export default async function PortfolioDetailPage({ params }: Props) {
 
           <div className="mt-12 grid grid-cols-12 gap-6">
             <WindowFrame
-              title="readme.txt"
+              title="프로젝트 소개"
               className="col-span-12 lg:col-span-8 self-start"
               bodyClassName="p-5 md:p-7"
             >
-              <p className="font-term text-xl text-ink-400">$ cat readme.txt</p>
-              <p className="mt-4 text-base md:text-lg leading-loose text-ink-100">
+              <p className="text-base md:text-lg leading-loose text-ink-100">
                 {item.description}
               </p>
             </WindowFrame>
 
             <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
-              <WindowFrame title="specs.cfg">
+              <WindowFrame title="정보">
                 <dl className="space-y-3">
                   <div className="flex items-baseline justify-between gap-4">
-                    <dt className="font-term text-lg text-accent-300">RELEASE</dt>
+                    <dt className="text-sm font-semibold text-accent-300">날짜</dt>
                     <dd className="font-term text-xl text-ink-50">{item.date}</dd>
                   </div>
                   <div>
-                    <dt className="font-term text-lg text-accent-300">STACK</dt>
+                    <dt className="text-sm font-semibold text-accent-300">기술 스택</dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">
                       {item.stack.map((tech) => (
                         <span
@@ -132,7 +129,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
                 href={`/portfolio/${prev.slug}`}
                 className="group win px-5 py-4 hover:shadow-[0_0_0_1px_rgba(94,231,255,0.7),0_0_30px_rgba(94,231,255,0.2)] transition-shadow"
               >
-                <p className="font-term text-lg uppercase text-ink-400">◄ Prev ROM</p>
+                <p className="font-term text-lg uppercase text-ink-400">◄ 이전 프로젝트</p>
                 <p className="mt-1 font-display text-2xl md:text-3xl uppercase text-ink-100 group-hover:neon-title">
                   {prev.title}
                 </p>
@@ -145,7 +142,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
                 href={`/portfolio/${next.slug}`}
                 className="group win px-5 py-4 text-right hover:shadow-[0_0_0_1px_rgba(94,231,255,0.7),0_0_30px_rgba(94,231,255,0.2)] transition-shadow"
               >
-                <p className="font-term text-lg uppercase text-ink-400">Next ROM ►</p>
+                <p className="font-term text-lg uppercase text-ink-400">다음 프로젝트 ►</p>
                 <p className="mt-1 font-display text-2xl md:text-3xl uppercase text-ink-100 group-hover:neon-title">
                   {next.title}
                 </p>
