@@ -74,7 +74,7 @@ function TechTicker() {
       {items.map((tech) => (
         <span key={tech} className="flex items-center gap-6">
           {tech}
-          <span aria-hidden className="text-accent-400">
+          <span aria-hidden className="text-accent-700">
             ✦
           </span>
         </span>
@@ -82,7 +82,7 @@ function TechTicker() {
     </span>
   );
   return (
-    <div className="absolute inset-x-0 bottom-0 z-10 overflow-hidden border-y border-accent-500/40 bg-ink-950/80 py-2 font-term text-lg uppercase tracking-[0.12em] text-volt-200">
+    <div className="absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t border-accent-500/20 bg-[#05040f]/60 py-2 font-term text-lg uppercase tracking-[0.12em] text-ink-400 backdrop-blur-sm">
       <div className="ticker flex w-max">
         {row}
         <span aria-hidden className="flex">
@@ -106,10 +106,14 @@ export default function HeroSection() {
         ) : (
           <NeonCity className="absolute inset-0 h-full w-full" />
         )}
-        {/* keeps the boot text readable over the brightest part of the scene */}
+        {/* scrim: keeps the text readable and melts the scene into the page below */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,6,26,0.75)_0%,rgba(7,6,26,0.35)_45%,rgba(7,6,26,0)_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,4,15,0.88)_0%,rgba(5,4,15,0.6)_42%,rgba(5,4,15,0.24)_72%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[32%] bg-[linear-gradient(to_bottom,rgba(5,4,15,0)_0%,rgba(5,4,15,0.7)_62%,#05040f_100%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-12 pt-20 md:pt-24 pb-[38svh]">
