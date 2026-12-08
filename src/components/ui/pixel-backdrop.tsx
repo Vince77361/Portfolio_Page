@@ -2,16 +2,16 @@
 
 import { useEffect, useRef } from "react";
 
-// Site-wide retro backdrop behind every section (the 3D hero covers it on the
-// home page): a see-through grid whose cells light up like a contribution
-// graph, with a snake roaming the grid and eating the lit cells.
+// Site-wide backdrop behind every section (the 3D hero covers it on the home
+// page): the hero city's night sky, with a faint grid whose cells light up like
+// a contribution graph and a slow snake eating them. Kept quiet on purpose.
 
 const GRID = 32; // px between grid lines; cells sit inside each square
 const INSET = 4; // gap between a cell and the grid lines around it
-const FPS = 5; // snake steps per second
-const LAYER_OPACITY = 0.55; // how strongly the cells show through
+const FPS = 3; // snake steps per second
+const LAYER_OPACITY = 0.32; // how strongly the cells show through
 
-const TARGET_LIT = 0.1; // share of cells kept lit
+const TARGET_LIT = 0.06; // share of cells kept lit
 const SNAKE_MIN = 5;
 const SNAKE_MAX = 9;
 const FLASH_FRAMES = 3;
@@ -201,11 +201,11 @@ export default function PixelBackdrop() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+    <div aria-hidden className="night-sky pointer-events-none fixed inset-0 -z-10">
       {/* grid + cells share one mask so both fade out toward the edges */}
       <div className="absolute inset-0 mask-[radial-gradient(ellipse_85%_75%_at_50%_45%,black_35%,transparent_100%)]">
         <div
-          className="absolute inset-0 bg-[linear-gradient(rgba(120,100,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(120,100,255,0.1)_1px,transparent_1px)]"
+          className="absolute inset-0 bg-[linear-gradient(rgba(120,100,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(120,100,255,0.07)_1px,transparent_1px)]"
           style={{ backgroundSize: `${GRID}px ${GRID}px` }}
         />
         <canvas
@@ -213,9 +213,8 @@ export default function PixelBackdrop() {
           className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000"
         />
       </div>
-      {/* faint phosphor glow + CRT vignette, like a monitor behind the windows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(120,70,255,0.05),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(4,3,14,0.6)_100%)]" />
+      {/* vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(4,3,14,0.55)_100%)]" />
     </div>
   );
 }

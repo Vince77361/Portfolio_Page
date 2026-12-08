@@ -30,7 +30,7 @@ function RomCard({
         href={`/portfolio/${project.slug}`}
         className="group win flex h-full flex-col transition-shadow hover:shadow-[0_0_0_1px_rgba(94,231,255,0.7),0_0_36px_rgba(94,231,255,0.25)]"
       >
-        <div className="flex items-center justify-between border-b border-accent-500/40 bg-ink-900 px-5 py-2.5 font-term text-lg leading-none text-ink-400">
+        <div className="win-bar flex items-center justify-between px-5 py-2.5 font-term text-lg leading-none text-ink-400">
           <span className="text-accent-300">{no}</span>
           <span>{project.date}</span>
         </div>
