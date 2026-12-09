@@ -54,7 +54,7 @@
   --color-cyan-glow: #5ee7ff;
 
   --font-sans: var(--font-galmuri), system-ui, sans-serif;
-  --font-display: var(--font-pixelify), var(--font-galmuri), sans-serif;
+  --font-display: var(--font-galmuri), sans-serif;
   --font-mono: var(--font-vt323), var(--font-galmuri-small), monospace;
   --font-term: var(--font-vt323), var(--font-galmuri-small), monospace;
   --font-pixel: var(--font-press-start), var(--font-galmuri-small), monospace;
@@ -100,10 +100,10 @@ h3 {
   outline-offset: 3px;
 }
 
-/* Display: Pixelify Sans for Latin, Galmuri picks up Hangul */
+/* Display: Galmuri bold for both Latin and Hangul */
 .font-display {
   font-synthesis: none;
-  font-family: var(--font-pixelify), var(--font-galmuri), sans-serif;
+  font-family: var(--font-galmuri), sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 0.95;

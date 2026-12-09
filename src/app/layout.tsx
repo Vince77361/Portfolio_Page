@@ -9,20 +9,8 @@ import "./globals.css";
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NAVER_SITE_VERIFICATION;
 
-// Display: Pixelify Sans for Latin, Galmuri (pixel Hangul) picks up Korean.
-// Self-hosted (SIL OFL 1.1, see fonts/PixelifySans-LICENSE.txt): Google now serves
-// this family from a URL next/font/google cannot resolve under Turbopack.
-const pixelify = localFont({
-  src: [
-    { path: "./fonts/PixelifySans-Medium.woff2", weight: "500" },
-    { path: "./fonts/PixelifySans-Bold.woff2", weight: "700" },
-  ],
-  variable: "--font-pixelify",
-  display: "swap",
-});
-
 // Galmuri11 by Lee Minseo (quiple), SIL OFL 1.1 — see fonts/Galmuri-LICENSE.txt.
-// Pixel Hangul, so Korean text gets the same retro look as the Latin faces.
+// Pixel Hangul + Latin with a clearly open C, so it also sets the display headings.
 const galmuri = localFont({
   src: [
     { path: "./fonts/Galmuri11.woff2", weight: "400" },
@@ -154,7 +142,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${pixelify.variable} ${galmuri.variable} ${galmuriSmall.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
+        className={`${galmuri.variable} ${galmuriSmall.variable} ${vt323.variable} ${pressStart.variable} antialiased text-ink-50`}
       >
         <PixelBackdrop />
         {children}
