@@ -13,7 +13,7 @@ export const SITE = {
   name: "이유비 Portfolio",
   title: "이유비 | 웹·모바일 풀스택 개발자 포트폴리오",
   description:
-    "웹·모바일 풀스택 개발자 이유비(Vince)의 포트폴리오. Next.js, React, Flutter, NestJS, FastAPI, Go로 업무 최적화 플랫폼과 외주 프로젝트(MindLens, Hanmin, Cora, Tamguro)를 기획부터 배포까지 개발합니다.",
+    "웹·모바일 풀스택 개발자 이유비(Vince)의 포트폴리오. Next.js, React, Flutter, NestJS, FastAPI, Go로 업무 최적화 플랫폼과 외주 프로젝트(Hanmin, Cora, Tamguro)를 기획부터 배포까지 개발합니다.",
 };
 
 // schema.org Person shared by every page's structured data.
@@ -312,88 +312,6 @@ export type OutsourceProject = {
 };
 
 export const OUTSOURCE: OutsourceProject[] = [
-  {
-    id: "mindlens",
-    title: "MindLens",
-    subTitle: "실제 패널 설문 + AI 심층 인터뷰 리서치 SaaS",
-    client: "한양대학교 빅데이터마케팅랩",
-    period: "2026.08 – 2026.09",
-    myRole: "풀스택 개발 · 서비스 분리 및 인프라 구성",
-    description:
-      "AI가 만든 가상 응답이 아니라 신원이 확인된 실제 패널이 답하는 리서치 서비스입니다. AI는 문항 설계와 인터뷰 진행·요약만 맡고, 의뢰자용 설문 제작 도구와 응답자용 모바일 웹앱, 그리고 검수·보상·정산을 담당하는 백오피스가 한 흐름으로 이어집니다. 4개 솔루션이 섞인 모노레포에서 서베이/인터뷰 기능만 독립 서비스로 분리했습니다.",
-    highlights: [
-      "응답자 앱 4개 국어 지원 (한·영·일·중)",
-      "AI 모더레이터의 인터뷰 꼬리질문과 음성 답변(STT/TTS)",
-      "응답 기반 6-Lens 채점과 페르소나 1:1 채팅",
-      "기프티콘 보상 발송과 제휴 마케터 정산",
-    ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "Claude API",
-      "GCP",
-      "Firebase",
-    ],
-    nodes: [
-      {
-        id: "client",
-        label: "의뢰자 웹",
-        tech: "Next.js · Tailwind",
-        role: "설문 작성·AI 문항 생성·응답 분석과 CSV/PDF 리포트를 만드는 의뢰자용 도구",
-        x: 14,
-        y: 26,
-      },
-      {
-        id: "respondent",
-        label: "응답자 앱",
-        tech: "Next.js · 4개 국어",
-        role: "객관식·주관식·음성으로 답하는 모바일 웹앱. 참여 이력과 적립금을 확인합니다.",
-        x: 14,
-        y: 74,
-      },
-      {
-        id: "api",
-        label: "API 서버",
-        tech: "FastAPI · SQLAlchemy",
-        role: "설문·응답·보상·제휴·운영자 도메인을 담당하는 REST 서버",
-        x: 50,
-        y: 50,
-      },
-      {
-        id: "ai",
-        label: "AI 레이어",
-        tech: "Claude · Google Speech",
-        role: "문항 생성·번역·요약, 인터뷰 모더레이션, 음성 인식과 읽어주기",
-        x: 86,
-        y: 22,
-      },
-      {
-        id: "db",
-        label: "데이터",
-        tech: "PostgreSQL · GCS",
-        role: "Cloud SQL에 응답 데이터를, Cloud Storage에 자극물·음성·리포트를 보관",
-        x: 86,
-        y: 78,
-      },
-      {
-        id: "admin",
-        label: "백오피스",
-        tech: "Admin · Solapi",
-        role: "설문 검수·발행, 보상 일괄 발송, 응답자 조회와 문자 알림",
-        x: 50,
-        y: 92,
-      },
-    ],
-    links: [
-      ["client", "api"],
-      ["respondent", "api"],
-      ["api", "ai"],
-      ["api", "db"],
-      ["admin", "api"],
-    ],
-  },
   {
     id: "hanmin",
     title: "Hanmin",

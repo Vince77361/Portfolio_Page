@@ -95,7 +95,6 @@ export const metadata: Metadata = {
     "VOAH",
     "SilkRoad",
     "한별",
-    "MindLens",
     "Hanmin",
     "Cora",
     "Tamguro",
